@@ -113,7 +113,7 @@
     }
   ],
   "clientWork": [
-     {
+    {
       "title": "Abinash Dash's Portfolio",
       "description": "Portfolio for full-stack developer with PM experience.",
       "technologies": ["NextJS", "Tailwind CSS", "Typescript", "Motion"],
@@ -274,6 +274,13 @@
     }
   ],
   "projects": [
+    {
+      "title": "Potato Mode",
+      "description": "A chrome extension to test website in extreme mode.",
+      "technologies": ["WXT", "React", "JavaScript", "HTML", "CSS"],
+      "demo": "https://chromewebstore.google.com/detail/potato-mode/jikcnicaifpoiglhfcllenahkjpdinmk",
+      "repo": "https://github.com/AshutoshDash1999/potato-mode"
+    },
     {
       "title": "Rocket Lab",
       "description": "A platform for building and launching rockets.",
