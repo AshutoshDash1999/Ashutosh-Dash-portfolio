@@ -1,10 +1,7 @@
 "use client";
 
 import { IconExternalLink } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import Link from "next/link";
-import { useContext } from "react";
-import { FirstLoadContext } from "@/components/layout/first-load-animation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,24 +12,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const },
-  },
-};
 
 export type ClientWorkItem = {
   title: string;
@@ -47,7 +28,6 @@ export function ClientWorkContent({
   clientWork: ClientWorkItem[];
 }) {
   const { trackEvent } = useTrackEvent();
-  const firstLoadComplete = useContext(FirstLoadContext);
 
   const handleProjectClick = (title: string, url: string) => {
     trackEvent("client_work_click", { project: title, url });
@@ -62,15 +42,10 @@ export function ClientWorkContent({
           mobile apps, and internal tools.
         </p>
       </div>
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        animate={firstLoadComplete ? "visible" : "hidden"}
-      >
-        {clientWork.map((item) => (
-          <motion.div key={item.url} variants={cardVariants}>
-            <Card className="h-full hover:shadow-lg transition-shadow duration-300 bg-secondary-background flex flex-col">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {clientWork.map((item, index) => (
+          <Reveal key={item.url} delay={(index % 3) * 0.1}>
+            <Card className="h-full bg-secondary-background flex flex-col">
               <CardHeader>
                 <CardTitle className="text-lg md:text-xl">
                   {item.title}
@@ -106,9 +81,9 @@ export function ClientWorkContent({
                 </Button>
               </CardFooter>
             </Card>
-          </motion.div>
+          </Reveal>
         ))}
-      </motion.div>
+      </div>
     </>
   );
 }

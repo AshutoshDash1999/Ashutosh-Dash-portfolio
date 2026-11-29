@@ -1,23 +1,24 @@
-"use client";
+import { cacheLife } from "next/cache";
+import { Reveal } from "@/components/ui/reveal";
 
-import { motion } from "motion/react";
+async function getCurrentYear(): Promise<number> {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
-export default function Footer() {
+export default async function Footer(): Promise<React.JSX.Element> {
+  const year = await getCurrentYear();
+
   return (
-    <motion.footer
-      className="border-t-4 border-border py-8 md:py-8"
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-    >
-      <div className="px-6 md:px-12">
+    <footer className="border-t-4 border-border py-8 md:py-8">
+      <Reveal className="px-6 md:px-12">
         <div className="text-center text-foreground">
           <p className="text-base md:text-base">
-            © {new Date().getFullYear()} Ashutosh Dash. All rights reserved.
+            © {year} Ashutosh Dash. All rights reserved.
           </p>
         </div>
-      </div>
-    </motion.footer>
+      </Reveal>
+    </footer>
   );
 }

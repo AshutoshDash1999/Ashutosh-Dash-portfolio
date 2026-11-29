@@ -6,10 +6,10 @@ import {
   IconBrandX,
   IconMail,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
 import data from "@/lib/data.json";
 
@@ -18,34 +18,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   linkedin: IconBrandLinkedin,
   twitter: IconBrandX,
   mail: IconMail,
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: [0.4, 0, 0.2, 1] as const,
-    },
-  },
-};
-
-const cardContainerVariants = {
-  initial: { opacity: 0, y: 30, scale: 0.95 },
-  whileInView: { opacity: 1, y: 0, scale: 1 },
 };
 
 export default function SocialLinks() {
@@ -61,14 +33,8 @@ export default function SocialLinks() {
       id="contact"
       className="bg-chart-3 border-y-4 border-border px-6 md:px-12 py-16 md:py-24 "
     >
-      <motion.div
-        className="max-w-4xl mx-auto"
-        initial={cardContainerVariants.initial}
-        whileInView={cardContainerVariants.whileInView}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        <Card className="hover:shadow-lg transition-shadow duration-300 bg-secondary-background">
+      <Reveal className="max-w-4xl mx-auto">
+        <Card className="bg-secondary-background">
           <CardHeader className="text-center">
             <CardTitle className="text-xl md:text-3xl leading-tight">
               {data.freelance.title}
@@ -78,17 +44,11 @@ export default function SocialLinks() {
             <p className="text-base md:text-lg text-foreground leading-relaxed">
               {data.freelance.description}
             </p>
-            <motion.div
-              className="flex flex-col md:flex-row justify-center gap-3 md:gap-4"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-            >
+            <div className="flex flex-col md:flex-row justify-center gap-3 md:gap-4">
               {socialLinks.map((link) => {
                 const Icon = iconMap[link.icon.toLowerCase()] || IconMail;
                 return (
-                  <motion.div key={link.platform} variants={itemVariants}>
+                  <div key={link.platform}>
                     <Button
                       variant="default"
                       size="xl"
@@ -116,13 +76,13 @@ export default function SocialLinks() {
                         </span>
                       </Link>
                     </Button>
-                  </motion.div>
+                  </div>
                 );
               })}
-            </motion.div>
+            </div>
           </CardContent>
         </Card>
-      </motion.div>
+      </Reveal>
     </section>
   );
 }

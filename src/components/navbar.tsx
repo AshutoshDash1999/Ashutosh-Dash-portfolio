@@ -5,8 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { Link } from "next-view-transitions";
-import { useContext, useEffect, useState } from "react";
-import { FirstLoadContext } from "@/components/layout/first-load-animation";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -52,7 +51,6 @@ export default function Navbar() {
   const { setTheme, theme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const { trackEvent } = useTrackEvent();
-  const firstLoadComplete = useContext(FirstLoadContext);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -88,14 +86,7 @@ export default function Navbar() {
     >
       <div className="flex items-center justify-between h-16 md:h-20 gap-4">
         {/* Logo */}
-        <motion.div
-          className="text-xl md:text-2xl font-heading"
-          initial={{ opacity: 0, x: -20 }}
-          animate={
-            firstLoadComplete ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
-          }
-          transition={{ duration: 0.4, ease: "easeOut" }}
-        >
+        <div className="text-xl md:text-2xl font-heading">
           <Link href="/">
             <div className="flex items-center">
               <Image
@@ -111,14 +102,14 @@ export default function Navbar() {
               </Badge>
             </div>
           </Link>
-        </motion.div>
+        </div>
 
         {/* Desktop Navigation */}
         <motion.div
           className="hidden md:flex items-center gap-4"
           variants={containerVariants}
-          initial="hidden"
-          animate={firstLoadComplete ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
         >
           {navbar.links.map((link) => (
             <motion.div
@@ -205,7 +196,7 @@ export default function Navbar() {
               className="flex flex-col gap-3 p-4"
               variants={containerVariants}
               initial="hidden"
-              animate={firstLoadComplete ? "visible" : "hidden"}
+              animate="visible"
             >
               {navbar.links.map((link) => (
                 <SheetClose key={link.href} asChild>

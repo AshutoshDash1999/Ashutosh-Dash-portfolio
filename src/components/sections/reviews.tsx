@@ -1,7 +1,6 @@
 "use client";
 
 import { IconBrandLinkedin } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,32 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Reveal } from "@/components/ui/reveal";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
 import data from "@/lib/data.json";
 import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.4, 0, 0.2, 1] as const,
-    },
-  },
-};
 
 export default function Reviews() {
   const { reviews } = data;
@@ -64,26 +42,16 @@ export default function Reviews() {
 
   return (
     <section id="reviews" className="px-6 md:px-12 py-16 md:py-24">
-      <motion.h2
-        className="text-3xl md:text-4xl font-heading mb-8 md:mb-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5 }}
-      >
-        Reviews
-      </motion.h2>
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-      >
+      <Reveal>
+        <h2 className="text-3xl md:text-4xl font-heading mb-8 md:mb-12">
+          Reviews
+        </h2>
+      </Reveal>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {reviews.map((review, index) => (
-          <motion.div key={index} variants={cardVariants}>
+          <Reveal key={review.clientName} delay={(index % 3) * 0.1}>
             <Card
-              className="h-full hover:shadow-lg transition-shadow duration-300 bg-secondary-background cursor-pointer"
+              className="h-full bg-secondary-background cursor-pointer transition-[translate,box-shadow] hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none focus-visible:translate-x-boxShadowX focus-visible:translate-y-boxShadowY focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               onClick={() => handleReviewCardClick(index, review.clientName)}
               role="button"
               tabIndex={0}
@@ -131,9 +99,9 @@ export default function Reviews() {
                 </p>
               </CardContent>
             </Card>
-          </motion.div>
+          </Reveal>
         ))}
-      </motion.div>
+      </div>
 
       <Dialog
         open={selectedReview !== null}

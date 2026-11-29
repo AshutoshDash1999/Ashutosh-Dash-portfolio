@@ -1,11 +1,11 @@
-import { FirstLoadAnimation } from "@/components/layout/first-load-animation";
+import { DevTools } from "@/components/dev-tools";
 import Navbar from "@/components/navbar";
 import AppProvider from "@/components/providers/app-provider";
 import Footer from "@/components/sections/footer";
 import SocialLinks from "@/components/sections/social-links";
+import { UtmTracker } from "@/components/utm-tracker";
 import { WebVitals } from "@/components/web-vitals";
 import data from "@/lib/data.json";
-import { Agentation } from "agentation";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ViewTransitions } from "next-view-transitions";
@@ -84,22 +84,6 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   category: "Portfolio",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/logo.png", sizes: "192x192", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }],
-    other: [
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "32x32",
-        url: "/logo.png",
-      },
-    ],
-  },
   other: {
     "contact:email": "dashashutosh1999@gmail.com",
   },
@@ -139,24 +123,22 @@ export default function RootLayout({
             Skip to content
           </a>
           <WebVitals />
-          <Suspense>
-            <AppProvider>
-              <FirstLoadAnimation>
-                <div className="vt-layout-nav">
-                  <Navbar />
-                </div>
-                <div className="vt-main-content">{children}</div>
-                <div className="vt-layout-social">
-                  <SocialLinks />
-                </div>
-                <div className="vt-layout-footer">
-                  <Footer />
-                </div>
-              </FirstLoadAnimation>
-
-              {process.env.NODE_ENV === "development" && <Agentation />}
-            </AppProvider>
+          <AppProvider>
+            <div className="vt-layout-nav">
+              <Navbar />
+            </div>
+            <div className="vt-main-content">{children}</div>
+            <div className="vt-layout-social">
+              <SocialLinks />
+            </div>
+            <div className="vt-layout-footer">
+              <Footer />
+            </div>
+          </AppProvider>
+          <Suspense fallback={null}>
+            <UtmTracker />
           </Suspense>
+          <DevTools />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
