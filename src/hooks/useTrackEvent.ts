@@ -1,13 +1,7 @@
-import { usePostHog } from "posthog-js/react";
+import { capture } from "@/lib/analytics";
 
-export function useTrackEvent() {
-  const posthog = usePostHog();
-
-  const trackEvent = (eventName: string, properties?: Record<string, any>) => {
-    if (!posthog) return;
-
-    posthog.capture(eventName, properties);
-  };
-
-  return { trackEvent };
+export function useTrackEvent(): {
+  trackEvent: (eventName: string, properties?: Record<string, unknown>) => void;
+} {
+  return { trackEvent: capture };
 }
