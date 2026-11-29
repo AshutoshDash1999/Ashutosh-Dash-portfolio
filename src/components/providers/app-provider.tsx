@@ -10,6 +10,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
+import { MotionProvider } from "./motion-provider";
 import { ThemeProvider } from "./theme-provider";
 
 function AppProvider({
@@ -36,44 +37,46 @@ function AppProvider({
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <ContextMenu>
-        <ContextMenuTrigger>{children}</ContextMenuTrigger>
+      <MotionProvider>
+        <ContextMenu>
+          <ContextMenuTrigger>{children}</ContextMenuTrigger>
 
-        <ContextMenuContent className="">
-          <ContextMenuItem onClick={handleContactClick}>
-            <IconMail className="mr-2 size-4" />
-            Contact Me?
-            <ContextMenuShortcut></ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem asChild>
-            <Link
-              href={
-                "https://github.com/AshutoshDash1999/Ashutosh-Dash-portfolio"
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleSourceCodeClick}
-            >
-              <IconBrandGithub className="mr-2 size-4" />
-              View Source Code
+          <ContextMenuContent className="">
+            <ContextMenuItem onClick={handleContactClick}>
+              <IconMail className="mr-2 size-4" />
+              Contact Me?
               <ContextMenuShortcut></ContextMenuShortcut>
-            </Link>
-          </ContextMenuItem>
-          <ContextMenuItem asChild>
-            <Link
-              href="/Ashutosh_Dash_Frontend_Dev.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleResumeClick}
-            >
-              <IconFileText className="mr-2 size-4" />
-              View Resume
-              <ContextMenuShortcut></ContextMenuShortcut>
-            </Link>
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenu>
-      <AnalyticsBanner />
+            </ContextMenuItem>
+            <ContextMenuItem asChild>
+              <Link
+                href={
+                  "https://github.com/AshutoshDash1999/Ashutosh-Dash-portfolio"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleSourceCodeClick}
+              >
+                <IconBrandGithub className="mr-2 size-4" />
+                View Source Code
+                <ContextMenuShortcut></ContextMenuShortcut>
+              </Link>
+            </ContextMenuItem>
+            <ContextMenuItem asChild>
+              <Link
+                href="/Ashutosh_Dash_Frontend_Dev.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleResumeClick}
+              >
+                <IconFileText className="mr-2 size-4" />
+                View Resume
+                <ContextMenuShortcut></ContextMenuShortcut>
+              </Link>
+            </ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+        <AnalyticsBanner />
+      </MotionProvider>
     </ThemeProvider>
   );
 }

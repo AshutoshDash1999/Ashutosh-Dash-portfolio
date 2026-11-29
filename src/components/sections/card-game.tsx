@@ -12,7 +12,7 @@ import {
   IconRefresh,
   IconRotateClockwise,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -79,13 +79,11 @@ const containerVariants = {
 const cardVariants = {
   hidden: {
     opacity: 0,
-    scale: 0.8,
-    filter: "blur(10px)",
+    scale: 0.75,
   },
   visible: {
     opacity: 1,
     scale: 1,
-    filter: "blur(0px)",
     transition: {
       duration: 0.6,
       ease: "easeOut" as const,
@@ -265,7 +263,7 @@ export default function CardGame({ entranceReady = true }: CardGameProps) {
   return (
     <div className="w-full h-full min-h-96 border-4 border-border rounded-lg bg-main p-6 flex flex-col gap-4 overflow-hidden">
       {/* Game Grid */}
-      <motion.div
+      <m.div
         key={animationKey}
         className="grid grid-cols-4 gap-4 flex-1"
         variants={containerVariants}
@@ -277,7 +275,7 @@ export default function CardGame({ entranceReady = true }: CardGameProps) {
           const isFlipped = card.flipped || card.matched;
 
           return (
-            <motion.button
+            <m.button
               key={card.id}
               type="button"
               disabled={gameState !== "playing" || card.matched}
@@ -290,7 +288,7 @@ export default function CardGame({ entranceReady = true }: CardGameProps) {
                   : "Hidden card - click to flip"
               }
             >
-              <motion.div
+              <m.div
                 className="relative w-full h-full rounded-lg border-2 border-border shadow-shadow transform-3d "
                 animate={{
                   rotateY: isFlipped ? 180 : 0,
@@ -316,16 +314,16 @@ export default function CardGame({ entranceReady = true }: CardGameProps) {
                 >
                   <IconCardsFilled className="size-12 text-secondary-background" />
                 </div>
-              </motion.div>
+              </m.div>
 
               {/* Overlay for matched cards */}
               {card.matched && (
                 <div className="absolute inset-0 rounded-base  bg-main/10 pointer-events-none" />
               )}
-            </motion.button>
+            </m.button>
           );
         })}
-      </motion.div>
+      </m.div>
 
       {/* Controls */}
       <div className="flex justify-center gap-4">
