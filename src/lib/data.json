@@ -212,9 +212,9 @@
       "role": "ReactJS Developer",
       "duration": "May 2024 - Present",
       "highlights": [
-        "Led frontend for an AI learning platform at 5K+ DAU, owning product cycles end-to-end from design handoff to production in 2–5 days with React, Next.js, and Mantine.",
-        "Shipped a streaming AI chatbot and a suite of AI study tools adopted across 5+ products, lifting user session time by 30% and daily engagement by 20%.",
-        "Built an OMR + AI evaluation system that cut grading turnaround by 80% and unlocked bulk processing — eliminating manual per-student review."
+        "Led frontend for an AI learning platform (5K+ DAU), shipping in 2–5 day cycles.",
+        "Shipped streaming AI chatbot + study tools: +30% session time, +20% engagement.",
+        "Built an OMR + AI grading system that cut evaluation turnaround by 80%."
       ],
       "technologies": [
         "React",
@@ -236,9 +236,9 @@
       "role": "Full Stack Developer",
       "duration": "October 2023 - April 2024",
       "highlights": [
-        "Built a standalone B2B analytics dashboard as a separate product — Next.js, Ant Design, and GraphQL — surfacing product-usage and business metrics for internal teams.",
-        "Shipped 10+ React Native mobile features end-to-end against a Node.js / GraphQL / Hasura backend, owning UI through to the data layer.",
-        "Instrumented Mixpanel product analytics that drove data-backed prioritization across 25+ features."
+        "Built a standalone B2B analytics dashboard (Next.js, Ant Design, GraphQL).",
+        "Shipped 10+ React Native features end-to-end on a Node.js/GraphQL/Hasura stack.",
+        "Instrumented Mixpanel analytics to prioritize 25+ features with data."
       ],
       "technologies": [
         "Next.js",
@@ -258,9 +258,9 @@
       "role": "Frontend Developer",
       "duration": "February 2023 - September 2023",
       "highlights": [
-        "Built a QR-code restaurant ordering system (React, Tailwind) that cut manual staff workload by 50%.",
-        "Rebuilt the hotel booking engine on a modular React architecture, cutting new booking-flow shipping time by 25%.",
-        "Maintained the open-source Bookingjini Icons Pack, earning 40+ GitHub stars and reviewing 150+ PRs."
+        "Built a QR-code restaurant ordering system that cut staff workload by 50%.",
+        "Rebuilt the hotel booking engine in modular React, shipping flows 25% faster.",
+        "Maintained the open-source Bookingjini Icons Pack: 40+ stars, 150+ PRs reviewed."
       ],
       "technologies": [
         "React",
