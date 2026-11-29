@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   skipTrailingSlashRedirect: true,
   cacheComponents: true,
+  experimental: {
+    // Tailwind output is ~11 KB gzipped; inlining removes the render-blocking stylesheet request.
+    inlineCss: true,
+  },
   cacheLife: {
     /**
      * PostHog-backed /api/stats — refresh roughly hourly, drop idle entries after a day.

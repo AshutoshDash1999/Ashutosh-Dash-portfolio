@@ -1,10 +1,10 @@
 "use client";
 
 import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
-import posthog from "posthog-js";
 import { useEffect } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { capture } from "@/lib/analytics";
 
 export default function Error({
   error,
@@ -15,7 +15,7 @@ export default function Error({
 }) {
   useEffect(() => {
     // Track error in PostHog
-    posthog.capture("$exception", {
+    capture("$exception", {
       $exception_message: error.message,
       $exception_type: error.name,
       $exception_stack: error.stack,

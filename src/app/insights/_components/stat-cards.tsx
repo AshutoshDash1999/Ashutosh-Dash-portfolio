@@ -17,7 +17,7 @@ import {
   IconFileDownload,
   IconUsers,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useStat } from "./use-insights";
 
 function formatNumber(num: number): string {
@@ -114,7 +114,7 @@ function StatCard({ def }: { def: (typeof statDefs)[number] }) {
   }
 
   return (
-    <motion.div variants={cardVariants}>
+    <m.div variants={cardVariants}>
       <Tooltip>
         <TooltipTrigger asChild>
           <Card className="p-0 h-full bg-secondary-background cursor-help">
@@ -146,14 +146,14 @@ function StatCard({ def }: { def: (typeof statDefs)[number] }) {
           {def.tooltip}
         </TooltipContent>
       </Tooltip>
-    </motion.div>
+    </m.div>
   );
 }
 
 export function StatCards() {
   return (
     <TooltipProvider delayDuration={300}>
-      <motion.div
+      <m.div
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
         variants={containerVariants}
         initial="hidden"
@@ -162,7 +162,7 @@ export function StatCards() {
         {statDefs.map((def) => (
           <StatCard key={def.key} def={def} />
         ))}
-      </motion.div>
+      </m.div>
     </TooltipProvider>
   );
 }

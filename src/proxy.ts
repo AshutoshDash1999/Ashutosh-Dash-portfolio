@@ -35,6 +35,17 @@ export async function proxy(request: NextRequest) {
       const responseHeaders = new Headers(response.headers);
       // Remove content-encoding as we're getting raw data
       responseHeaders.delete("content-encoding");
+      // Versioned SDK assets (e.g. /static/*.js?v=1.333.0) are immutable per version.
+      if (
+        response.ok &&
+        pathname.startsWith("/ph/static/") &&
+        url.searchParams.has("v")
+      ) {
+        responseHeaders.set(
+          "cache-control",
+          "public, max-age=31536000, immutable",
+        );
+      }
 
       return new Response(response.body, {
         status: response.status,

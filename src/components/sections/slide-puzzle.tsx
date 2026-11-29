@@ -12,7 +12,7 @@ import {
   IconPuzzle,
   IconRotateClockwise,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -99,11 +99,10 @@ const containerVariants = {
 };
 
 const tileVariants = {
-  hidden: { opacity: 0, scale: 0.8, filter: "blur(10px)" },
+  hidden: { opacity: 0, scale: 0.75 },
   visible: {
     opacity: 1,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: 0.5, ease: "easeOut" as const },
   },
 };
@@ -200,7 +199,7 @@ export default function SlidePuzzle({
   return (
     <div className="w-full h-full min-h-96 border-4 border-border rounded-lg bg-main p-6 flex flex-col gap-4 overflow-hidden">
       {gameState === "idle" ? (
-        <motion.div
+        <m.div
           className="grid grid-cols-3 gap-4 flex-1 touch-manipulation"
           variants={containerVariants}
           initial="hidden"
@@ -209,13 +208,13 @@ export default function SlidePuzzle({
           {idleFlipped.map((isFlipped, index) => {
             const tileColor = TILE_COLORS[index % 2 === 0 ? 0 : 1];
             return (
-              <motion.div
+              <m.div
                 // biome-ignore lint/suspicious/noArrayIndexKey: fixed 9-cell idle grid, no reordering
                 key={index}
                 className="relative w-full h-full min-h-14 perspective-[1000px]"
                 variants={tileVariants}
               >
-                <motion.div
+                <m.div
                   className="relative w-full h-full rounded-lg border-2 border-border shadow-shadow transform-3d"
                   animate={{ rotateY: isFlipped ? 180 : 0 }}
                   transition={{ duration: 0.5 }}
@@ -232,13 +231,13 @@ export default function SlidePuzzle({
                   >
                     <IconCardsFilled className="size-8 md:size-10 text-secondary-background" />
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       ) : (
-        <motion.div
+        <m.div
           key={animationKey}
           className="grid grid-cols-3 gap-4 flex-1 touch-manipulation"
           variants={containerVariants}
@@ -264,7 +263,7 @@ export default function SlidePuzzle({
               getAdjacentIndices(blankIndex).includes(index);
 
             return (
-              <motion.button
+              <m.button
                 key={tile}
                 type="button"
                 disabled={!isMovable}
@@ -279,10 +278,10 @@ export default function SlidePuzzle({
                 }
               >
                 <Icon className="size-8 md:size-10 text-secondary-background" />
-              </motion.button>
+              </m.button>
             );
           })}
-        </motion.div>
+        </m.div>
       )}
 
       <div className="flex justify-center gap-4">

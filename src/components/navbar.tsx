@@ -1,7 +1,7 @@
 "use client";
 
 import { IconMenu, IconMoon, IconSun } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { Link } from "next-view-transitions";
@@ -105,14 +105,14 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Navigation */}
-        <motion.div
+        <m.div
           className="hidden md:flex items-center gap-4"
           variants={containerVariants}
           initial={false}
           animate="visible"
         >
           {navbar.links.map((link) => (
-            <motion.div
+            <m.div
               key={link.href}
               variants={itemVariants}
               transition={{ duration: 0.4, ease: "easeOut" }}
@@ -134,9 +134,9 @@ export default function Navbar() {
                   </a>
                 )}
               </Button>
-            </motion.div>
+            </m.div>
           ))}
-          <motion.div
+          <m.div
             variants={itemVariants}
             transition={{ duration: 0.4, ease: "easeOut" }}
           >
@@ -148,7 +148,7 @@ export default function Navbar() {
             >
               <AnimatePresence mode="sync" initial={false}>
                 {theme === "dark" ? (
-                  <motion.div
+                  <m.div
                     key="sun"
                     initial={themeIconVariants.initial}
                     animate={themeIconVariants.animate}
@@ -157,9 +157,9 @@ export default function Navbar() {
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <IconSun className="size-5" aria-hidden="true" />
-                  </motion.div>
+                  </m.div>
                 ) : (
-                  <motion.div
+                  <m.div
                     key="moon"
                     initial={{ rotate: 90, scale: 0, opacity: 0 }}
                     animate={themeIconVariants.animate}
@@ -168,12 +168,12 @@ export default function Navbar() {
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <IconMoon className="size-5" aria-hidden="true" />
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </Button>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* Mobile Menu Button */}
         <Sheet>
@@ -192,7 +192,7 @@ export default function Navbar() {
             <SheetHeader>
               <SheetTitle className="text-xl">Menu</SheetTitle>
             </SheetHeader>
-            <motion.div
+            <m.div
               className="flex flex-col gap-3 p-4"
               variants={containerVariants}
               initial="hidden"
@@ -200,7 +200,7 @@ export default function Navbar() {
             >
               {navbar.links.map((link) => (
                 <SheetClose key={link.href} asChild>
-                  <motion.div
+                  <m.div
                     variants={itemVariants}
                     transition={{ duration: 0.4, ease: "easeOut" }}
                   >
@@ -226,10 +226,10 @@ export default function Navbar() {
                         </a>
                       )}
                     </Button>
-                  </motion.div>
+                  </m.div>
                 </SheetClose>
               ))}
-              <motion.div
+              <m.div
                 variants={itemVariants}
                 transition={{ duration: 0.4, ease: "easeOut" }}
               >
@@ -242,7 +242,7 @@ export default function Navbar() {
                 >
                   <AnimatePresence mode="sync" initial={false}>
                     {theme === "dark" ? (
-                      <motion.div
+                      <m.div
                         key="sun-mobile"
                         initial={themeIconVariants.initial}
                         animate={themeIconVariants.animate}
@@ -252,9 +252,9 @@ export default function Navbar() {
                       >
                         <IconSun className="size-6 mr-3" aria-hidden="true" />
                         Light Mode
-                      </motion.div>
+                      </m.div>
                     ) : (
-                      <motion.div
+                      <m.div
                         key="moon-mobile"
                         initial={{ rotate: 90, scale: 0, opacity: 0 }}
                         animate={themeIconVariants.animate}
@@ -264,12 +264,12 @@ export default function Navbar() {
                       >
                         <IconMoon className="size-6 mr-3" aria-hidden="true" />
                         Dark Mode
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </Button>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </SheetContent>
         </Sheet>
       </div>
