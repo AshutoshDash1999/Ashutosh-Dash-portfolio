@@ -85,7 +85,7 @@ export default function Hero() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading">
             {personal.name}
           </h1>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading text-main inline-block">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading text-[oklch(42%_0.2_296)] dark:text-main inline-block">
             {personal.title}
           </h2>
 
