@@ -275,6 +275,13 @@
   ],
   "projects": [
     {
+      "title": "react-query-ease",
+      "description": "An npm package that simplifies Axios and React Query integrations with reusable API clients, authentication handling, token refresh, request retries, and cache management.",
+      "technologies": ["Typescript", "npm"],
+      "demo": "https://react-query-ease.vercel.app",
+      "repo": "https://github.com/dibyajyoti79/react-query-ease"
+    },
+    {
       "title": "Potato Mode",
       "description": "A chrome extension to test website in extreme mode.",
       "technologies": ["WXT", "React", "JavaScript", "HTML", "CSS"],
